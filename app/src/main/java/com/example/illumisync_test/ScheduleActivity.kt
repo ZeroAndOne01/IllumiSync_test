@@ -1,4 +1,3 @@
-
 package com.example.illumisync_test
 
 import android.app.TimePickerDialog
@@ -83,6 +82,9 @@ class ScheduleActivity : AppCompatActivity() {
             }
 
         setupNavigation()
+
+        // Same page entrance animation as MainActivity.
+        PageNavigation.animatePageContent(this)
     }
 
     private fun setupNavigation() {

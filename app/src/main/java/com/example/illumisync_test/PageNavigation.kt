@@ -1,8 +1,9 @@
-
 package com.example.illumisync_test
 
 import android.app.Activity
 import android.content.Intent
+import android.view.View
+import android.view.animation.DecelerateInterpolator
 
 object PageNavigation {
 
@@ -10,13 +11,24 @@ object PageNavigation {
         if (activity.javaClass == destination) return
 
         val intent = Intent(activity, destination)
+
         activity.startActivity(intent)
+        activity.overridePendingTransition(0, 0)
+    }
 
-        activity.overridePendingTransition(
-            R.anim.slide_in_right,
-            R.anim.slide_out_left
-        )
+    fun animatePageContent(activity: Activity) {
+        val page = activity.findViewById<View>(R.id.pageContent)
+            ?: return
 
-        activity.finish()
+        page.animate().cancel()
+        page.alpha = 0f
+        page.translationX = 70f
+
+        page.animate()
+            .alpha(1f)
+            .translationX(0f)
+            .setDuration(400L)
+            .setInterpolator(DecelerateInterpolator())
+            .start()
     }
 }

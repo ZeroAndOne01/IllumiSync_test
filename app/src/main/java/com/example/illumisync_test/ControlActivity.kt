@@ -1,9 +1,7 @@
-
 package com.example.illumisync_test
 
 import android.animation.ArgbEvaluator
 import android.animation.ValueAnimator
-import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.MotionEvent
@@ -42,7 +40,6 @@ class ControlActivity : AppCompatActivity() {
     private val white = Color.WHITE
     private val darkText = Color.rgb(65, 70, 80)
     private val animationDuration = 220L
-    private val pageTransitionDuration = 400L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,18 +74,8 @@ class ControlActivity : AppCompatActivity() {
 
         selectMode(isAuto = false, animate = false)
 
-        // Animate only the page content, not the bottom navigation.
-        val pageContent = findViewById<View>(R.id.pageContent)
-
-        pageContent.alpha = 0f
-        pageContent.translationX = 70f
-
-        pageContent.animate()
-            .alpha(1f)
-            .translationX(0f)
-            .setDuration(pageTransitionDuration)
-            .setInterpolator(DecelerateInterpolator())
-            .start()
+        // Same page entrance animation as MainActivity.
+        PageNavigation.animatePageContent(this)
     }
 
     private fun setupStepperButtons() {
@@ -99,6 +86,7 @@ class ControlActivity : AppCompatActivity() {
                     statusText.text = "Raising blinds..."
                     statusText.setTextColor(Color.rgb(46, 173, 114))
                 }
+
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     animatePress(view, false)
                     statusText.text = "Blind movement stopped"
@@ -115,6 +103,7 @@ class ControlActivity : AppCompatActivity() {
                     statusText.text = "Lowering blinds..."
                     statusText.setTextColor(Color.rgb(46, 173, 114))
                 }
+
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     animatePress(view, false)
                     statusText.text = "Blind movement stopped"
@@ -141,6 +130,7 @@ class ControlActivity : AppCompatActivity() {
                 }
 
                 override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+
                 override fun onStopTrackingTouch(seekBar: SeekBar?) {}
             }
         )
@@ -300,6 +290,7 @@ class ControlActivity : AppCompatActivity() {
             startColor,
             endColor
         )
+
         animator.duration = animationDuration
         animator.addUpdateListener {
             button.setTextColor(it.animatedValue as Int)
@@ -322,6 +313,7 @@ class ControlActivity : AppCompatActivity() {
             button.setOnTouchListener { view, event ->
                 when (event.action) {
                     MotionEvent.ACTION_DOWN -> animatePress(view, true)
+
                     MotionEvent.ACTION_UP,
                     MotionEvent.ACTION_CANCEL -> animatePress(view, false)
                 }
@@ -343,7 +335,7 @@ class ControlActivity : AppCompatActivity() {
 
     private fun setupNavigation() {
         findViewById<LinearLayout>(R.id.navHome).setOnClickListener {
-            navigateWithTransition(MainActivity::class.java)
+            PageNavigation.open(this, MainActivity::class.java)
         }
 
         findViewById<LinearLayout>(R.id.navControl).setOnClickListener {
@@ -351,31 +343,11 @@ class ControlActivity : AppCompatActivity() {
         }
 
         findViewById<LinearLayout>(R.id.navSchedule).setOnClickListener {
-            navigateWithTransition(ScheduleActivity::class.java)
+            PageNavigation.open(this, ScheduleActivity::class.java)
         }
 
         findViewById<LinearLayout>(R.id.navSettings).setOnClickListener {
-            navigateWithTransition(SettingsActivity::class.java)
+            PageNavigation.open(this, SettingsActivity::class.java)
         }
-    }
-
-    private fun navigateWithTransition(destination: Class<*>) {
-        val pageContent = findViewById<View>(R.id.pageContent)
-
-        // Fade and slide the current page away before navigating.
-        pageContent.animate().cancel()
-        pageContent.animate()
-            .alpha(0f)
-            .translationX(-70f)
-            .setDuration(300L)
-            .setInterpolator(AccelerateDecelerateInterpolator())
-            .withEndAction {
-                val intent = Intent(this, destination)
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                        Intent.FLAG_ACTIVITY_SINGLE_TOP
-                startActivity(intent)
-                overridePendingTransition(0, 0)
-            }
-            .start()
     }
 }

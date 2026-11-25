@@ -89,6 +89,9 @@ class SettingsActivity : AppCompatActivity() {
             .setOnClickListener {
                 MainActivity.logout(this)
             }
+
+        // Same page entrance animation as MainActivity.
+        PageNavigation.animatePageContent(this)
     }
 
     // ---------------------------------------------------------
