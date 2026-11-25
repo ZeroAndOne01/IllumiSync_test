@@ -5,8 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="#F5F3EF">
 
+    <!-- SETTINGS CONTENT -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -17,152 +18,347 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="22dp">
+            android:padding="20dp">
 
+            <!-- HEADER -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Settings"
-                android:textColor="#181C1F"
+                android:textColor="#232A2D"
                 android:textSize="28sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Configure your IllumiSync system."
-                android:textColor="#757575"
-                android:textSize="14sp"/>
+                android:text="Manage your IllumiSync preferences and system."
+                android:textColor="#888888"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp" />
 
-            <!-- SCHEDULE SETTINGS -->
-
+            <!-- ACCOUNT INFORMATION -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:background="#FFFFFF"
                 android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Schedule Management"
-                    android:textColor="#181C1F"
-                    android:textSize="18sp"
-                    android:textStyle="bold"/>
+                android:background="#FFFFFF"
+                android:padding="18dp"
+                android:layout_marginTop="20dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Remove all saved blind schedules."
-                    android:textColor="#757575"
-                    android:textSize="14sp"/>
+                    android:text="Account Information"
+                    android:textColor="#232A2D"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Logged in as"
+                    android:textColor="#888888"
+                    android:textSize="12sp"
+                    android:layout_marginTop="12dp" />
+
+                <TextView
+                    android:id="@+id/accountUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="username"
+                    android:textColor="#232A2D"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+            <!-- SCHEDULE MANAGEMENT -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFFFFF"
+                android:padding="18dp"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Schedule Management"
+                    android:textColor="#232A2D"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Manage your saved automation schedules."
+                    android:textColor="#888888"
+                    android:textSize="13sp"
+                    android:layout_marginTop="6dp" />
 
                 <Button
                     android:id="@+id/clearSchedulesButton"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_height="50dp"
                     android:text="Clear All Schedules"
                     android:textAllCaps="false"
-                    android:backgroundTint="#B3261E"
-                    android:textColor="#FFFFFF"/>
+                    android:layout_marginTop="12dp" />
 
             </LinearLayout>
 
-            <!-- TIMEZONE SETTINGS -->
-
+            <!-- TIME AND REGION -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:background="#FFFFFF"
                 android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Time and Region"
-                    android:textColor="#181C1F"
-                    android:textSize="18sp"
-                    android:textStyle="bold"/>
+                android:background="#FFFFFF"
+                android:padding="18dp"
+                android:layout_marginTop="16dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Configure the timezone used by your schedules."
-                    android:textColor="#757575"
-                    android:textSize="14sp"/>
+                    android:text="Time and Region"
+                    android:textColor="#232A2D"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Check your device's current timezone."
+                    android:textColor="#888888"
+                    android:textSize="13sp"
+                    android:layout_marginTop="6dp" />
 
                 <Button
                     android:id="@+id/timezoneButton"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="12dp"
-                    android:text="Change Timezone"
+                    android:layout_height="50dp"
+                    android:text="View Timezone"
                     android:textAllCaps="false"
-                    android:backgroundTint="#181C1F"
-                    android:textColor="#FFFFFF"/>
+                    android:layout_marginTop="12dp" />
 
             </LinearLayout>
 
             <!-- MOTOR SPEED -->
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="10dp"
-                android:background="#FFFFFF"
                 android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Motor Speed"
-                    android:textColor="#181C1F"
-                    android:textSize="18sp"
-                    android:textStyle="bold"/>
+                android:background="#FFFFFF"
+                android:padding="18dp"
+                android:layout_marginTop="16dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Adjust the motor speed setting."
-                    android:textColor="#757575"
-                    android:textSize="14sp"/>
+                    android:text="Motor Speed"
+                    android:textColor="#232A2D"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/motorSpeedText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:gravity="end"
                     android:text="Motor Speed: 50%"
-                    android:textColor="#181C1F"
-                    android:textSize="15sp"
-                    android:textStyle="bold"/>
+                    android:textColor="#666666"
+                    android:textSize="14sp"
+                    android:layout_marginTop="12dp" />
 
                 <SeekBar
                     android:id="@+id/motorSpeedSeekBar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:max="100"
-                    android:progress="50"/>
+                    android:progress="50"
+                    android:layout_marginTop="8dp" />
 
             </LinearLayout>
+
+            <!-- ADMINISTRATOR PANEL -->
+            <!-- Visibility is controlled by SettingsActivity.kt -->
+            <LinearLayout
+                android:id="@+id/adminPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- ADMIN HEADER -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Administrator Panel"
+                    android:textColor="#232A2D"
+                    android:textSize="21sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="24dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Internal system information and diagnostics."
+                    android:textColor="#888888"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp" />
+
+                <!-- SYSTEM DIAGNOSTICS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#FFFFFF"
+                    android:padding="18dp"
+                    android:layout_marginTop="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="System Diagnostics"
+                        android:textColor="#232A2D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/adminLuxValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Current Illuminance: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="14dp" />
+
+                    <TextView
+                        android:id="@+id/adminTargetLux"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Target Illuminance: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                    <TextView
+                        android:id="@+id/adminPwmValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Motor PWM: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                    <TextView
+                        android:id="@+id/adminBlindPosition"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Blind Position: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                    <TextView
+                        android:id="@+id/adminOperatingMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Operating Mode: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                    <TextView
+                        android:id="@+id/adminConnectionStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Connection Status: Not connected"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                    <TextView
+                        android:id="@+id/adminSystemStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="System Status: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                    <TextView
+                        android:id="@+id/adminRuntime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="System Runtime: Not available"
+                        android:textColor="#666666"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp" />
+
+                </LinearLayout>
+
+                <!-- CSV DATA MANAGEMENT -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#FFFFFF"
+                    android:padding="18dp"
+                    android:layout_marginTop="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="CSV Data Management"
+                        android:textColor="#232A2D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Generate and save system log files."
+                        android:textColor="#888888"
+                        android:textSize="13sp"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Sample CSV data is currently used. ESP32 SD card integration will be added later."
+                        android:textColor="#B07835"
+                        android:textSize="12sp"
+                        android:layout_marginTop="12dp" />
+
+                    <Button
+                        android:id="@+id/downloadCsvButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="Download CSV"
+                        android:textAllCaps="false"
+                        android:layout_marginTop="14dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- LOGOUT -->
+            <Button
+                android:id="@+id/logoutButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Logout"
+                android:textAllCaps="false"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="20dp" />
 
         </LinearLayout>
 
     </ScrollView>
 
+    <!-- BOTTOM NAVIGATION -->
     <include
-        layout="@layout/bottom_navigation"/>
+        layout="@layout/bottom_navigation" />
 
 </LinearLayout>
