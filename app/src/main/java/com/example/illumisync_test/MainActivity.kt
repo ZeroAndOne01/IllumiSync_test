@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
     private val mainHandler = Handler(Looper.getMainLooper())
 
     companion object {
-        private const val TAG = "IllumiSync"
+        public const val TAG = "IllumiSync"
 
         // Must exactly match SerialBT.begin("IllumiSync") on the ESP32 side.
         private const val DEVICE_NAME = "IllumiSync"
@@ -65,11 +65,11 @@ class MainActivity : AppCompatActivity() {
 
         // ---- Shared Bluetooth state (survives Activity re-creation) ----
         private var bluetoothSocket: BluetoothSocket? = null
-        private var outputStream: OutputStream? = null
-        private var inputStream: InputStream? = null
+        public var outputStream: OutputStream? = null
+        public var inputStream: InputStream? = null
 
         @Volatile
-        var isConnected = false
+        public var isConnected = false
             private set
 
         /** Other screens can set this to receive text sent by the ESP32. */

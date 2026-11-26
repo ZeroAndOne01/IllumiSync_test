@@ -1,5 +1,9 @@
 package com.example.illumisync_test
 
+import com.example.illumisync_test.MainActivity.Companion.TAG
+import com.example.illumisync_test.MainActivity.Companion.outputStream
+import com.example.illumisync_test.MainActivity.Companion.isConnected
+
 import android.animation.ArgbEvaluator
 import android.animation.ValueAnimator
 import android.graphics.Color
@@ -15,6 +19,22 @@ import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import android.Manifest
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothSocket
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Log
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
+import java.util.UUID
 
 class ControlActivity : AppCompatActivity() {
 
@@ -35,6 +55,7 @@ class ControlActivity : AppCompatActivity() {
 
     private lateinit var blindPositionRing: ProgressBar
     private lateinit var blindPercentText: TextView
+
 
     private val orange = Color.rgb(255, 75, 25)
     private val white = Color.WHITE
@@ -78,16 +99,31 @@ class ControlActivity : AppCompatActivity() {
         PageNavigation.animatePageContent(this)
     }
 
+    private fun sendCommand(command: String) {
+        if (!isConnected || outputStream == null) {
+            Toast.makeText(this, "Not connected to ESP32", Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            outputStream?.write("$command\n".toByteArray())
+        } catch (e: IOException) {
+            Log.e(TAG, "Error sending command", e)
+            Toast.makeText(this, "Error sending command", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun setupStepperButtons() {
         upButton.setOnTouchListener { view, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
+                    sendCommand("UP_START")
                     animatePress(view, true)
                     statusText.text = "Raising blinds..."
                     statusText.setTextColor(Color.rgb(46, 173, 114))
                 }
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    sendCommand("UP_STOP")
                     animatePress(view, false)
                     statusText.text = "Blind movement stopped"
                     statusText.setTextColor(Color.GRAY)
@@ -99,12 +135,14 @@ class ControlActivity : AppCompatActivity() {
         downButton.setOnTouchListener { view, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
+                    sendCommand("DOWN_START")
                     animatePress(view, true)
                     statusText.text = "Lowering blinds..."
                     statusText.setTextColor(Color.rgb(46, 173, 114))
                 }
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    sendCommand("DOWN_STOP")
                     animatePress(view, false)
                     statusText.text = "Blind movement stopped"
                     statusText.setTextColor(Color.GRAY)
@@ -136,6 +174,7 @@ class ControlActivity : AppCompatActivity() {
         )
 
         setPwmButton.setOnClickListener {
+            sendCommand("PWM:${pwmSeekBar.progress}")
             statusText.text = "PWM set to ${pwmSeekBar.progress}"
             statusText.setTextColor(Color.rgb(46, 173, 114))
             animatePress(setPwmButton, false)
